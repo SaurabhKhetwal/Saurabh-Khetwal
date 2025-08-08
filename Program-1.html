@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <input type="text" placeholder="Enter the Number" id="input1"><br>
+    <input type="text" placeholder="Enter the Number" id="input2"><br>
+
+    <label for="cal"></label>
+    <select name="calculate" id="sel">
+        <option value="">Select operation</option>
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select><br>
+
+    <button type="button" id="Button">Submit</button>
+
+
+
+    <script>
+        class Cal {
+            constructor() {                
+                
+                this.button = document.getElementById('Button');
+
+                this.button.addEventListener('click', () => this.operation());
+            }
+
+            operation(){
+                const input1 = document.getElementById('input1').value;
+                const input2 = document.getElementById('input2').value;
+                const selected = document.getElementById('sel').value;
+                
+
+                const a = parseFloat(input1);
+                const b = parseFloat(input2);
+
+                if(selected === "+"){
+                    alert(a + b)
+                   console.log(a + b);
+                   
+                }else if(selected === "-"){
+                    alert(a - b)
+                   console.log(a - b); 
+                }
+                else if(selected === "*"){
+                    alert(a * b)
+                   console.log(a * b); 
+                }
+                else if(selected === "/"){
+                    alert(a / b)
+                   console.log(a / b); 
+                }
+            }
+           
+        }
+
+        const p1 = new Cal();
+        p1.operation()
+
+    </script>
+</body>
+
+</html>
